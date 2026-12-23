@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A birthday surprise</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font:18px/1.5 Georgia,serif;text-align:center;overflow-x:hidden;
+background:linear-gradient(135deg,#1a1046,#5b2a86,#c2447d,#2b1c6b);background-size:300% 300%;animation:sky 14s ease infinite}
+@keyframes sky{50%{background-position:100% 100%}}
+h1,h2{line-height:1.2;text-shadow:0 0 18px #ff9ecb}
+main{position:relative;z-index:1;max-width:30rem;margin:auto;padding:calc(4rem + env(safe-area-inset-top)) 1.2rem 4rem}
+.scene{display:none}
+.scene.on{display:block;animation:in .8s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.9)}}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.btn{background:#ffd166;color:#2b1c4f;border-radius:3rem;padding:.8rem 1.8rem;margin-top:1.5rem;font-weight:bold;box-shadow:0 0 22px #ffd16699}
+#gift{font-size:8rem;animation:wiggle 1.6s infinite}
+@keyframes wiggle{10%,30%{transform:rotate(-9deg) scale(1.08)}20%,40%{transform:rotate(9deg) scale(1.08)}50%{transform:none}}
+.cake{display:flex;justify-content:center;gap:2rem;margin:5rem auto 1rem;width:15rem;height:5.5rem;border-radius:18px;
+background:linear-gradient(#fff 0 25%,#ff7aa8 25% 65%,#ffd166 65%)}
+.candle{width:12px;height:48px;margin-top:-48px;background:#8fe3ff;border-radius:4px;padding:0;position:relative}
+.candle::before{content:"🔥";position:absolute;bottom:44px;left:-8px;animation:flame .5s infinite alternate}
+.candle.out::before{content:""}
+@keyframes flame{to{transform:scale(1.25)}}
+.card,details{display:block;width:100%;margin:.8rem 0;padding:1rem;border-radius:16px;background:#ffffff26;border:1px solid #ffffff55;backdrop-filter:blur(8px);transition:.4s}
+.card:active{transform:scale(.96)}
+.card.flip{background:#fff;color:#35205c;animation:flip .6s}
+@keyframes flip{from{transform:rotateX(90deg)}}
+summary{cursor:pointer}
+details p{animation:in .5s}
+.float{position:fixed;bottom:-3rem;pointer-events:none;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+.bit{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;z-index:2;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.float,.bit{display:none}}
+#song{margin-top:2rem}
+#song iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+</style>
+</head>
+<body>
+<main>
+<section class="scene on">
+  <h1>Psst… something is waiting for you</h1>
+  <button id="gift" aria-label="Open the gift">🎁</button>
+  <p>Tap the gift</p>
+</section>
+<section class="scene">
+  <h1 id="hello"></h1>
+  <p id="wish">Make a wish, then tap each candle.</p>
+  <div class="cake"><button class="candle" aria-label="Candle 1"></button><button class="candle" aria-label="Candle 2"></button><button class="candle" aria-label="Candle 3"></button></div>
+  <button class="btn next" hidden>See our story</button>
+</section>
+<section class="scene">
+  <h2>Our friendship so far</h2>
+  <p>Tap each card to reveal it.</p>
+  <div id="timeline"></div>
+  <button class="btn next" hidden>Open your letters</button>
+</section>
+<section class="scene">
+  <h2>Open when…</h2>
+  <p>Open all three to unlock a secret.</p>
+  <div id="letters"></div>
+  <button class="btn next" hidden>Unlock the secret</button>
+</section>
+<section class="scene">
+  <h1>One last thing 💖</h1>
+  <p id="final" class="card flip"></p>
+  <button class="btn" id="again">Celebrate again</button>
+</section>
+<div id="song"></div>
+</main>
+<script>
+// ===== CHANGE ONLY THIS PART =====
+const name = "Friend";
+const timeline = [
+  ["The day we started talking", "Write what you remember."],
+  ["Our funniest moment", "Add your inside joke here."],
+  ["Why you're great", "You always listen."],
+  ["Today", "I'm so glad we're friends."]
+];
+const letters = [
+  ["you feel sad", "You're not alone. Message me any time."],
+  ["you're bored", "Send me the most random thought in your head."],
+  ["you miss our chats", "I'm only one message away."]
+];
+const finalNote = "We may not have met in person yet, but you're a big part of my days. Happy birthday!";
+// =================================
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const scenes = $$(".scene");
+let at = 0;
+$("#hello").textContent = "Happy birthday, " + name + "!";
+$("#final").textContent = finalNote;
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  e.textContent = text; if (cls) e.className = cls;
+  return e;
+}
+function confetti() {
+  for (let i = 0; i < 90; i++) {
+    const b = el("i", "", "bit");
+    b.style.cssText = `left:${Math.random()*100}vw;background:hsl(${Math.random()*360},95%,65%);animation-duration:${2+Math.random()*2.5}s`;
+    document.body.append(b);
+    setTimeout(() => b.remove(), 4600);
+  }
+}
+for (let i = 0; i < 18; i++) {
+  const f = el("span", ["🎈","✨","💖","⭐"][i % 4], "float");
+  f.style.cssText = `left:${Math.random()*95}vw;font-size:${14+Math.random()*22}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*12}s`;
+  document.body.append(f);
+}
+function next() {
+  scenes[at].classList.remove("on");
+  scenes[++at].classList.add("on");
+  scrollTo(0, 0);
+}
+$("#gift").onclick = () => {
+  next(); confetti();
+  const v = document.createElement("iframe");
+  v.src = "https://www.youtube.com/embed/LMnJp_dSdnw?autoplay=1&playsinline=1";
+  v.title = "Birthday song";
+  v.allow = "autoplay; encrypted-media";
+  v.referrerPolicy = "strict-origin-when-cross-origin";
+  $("#song").append(v);
+};
+$$(".next").forEach(b => b.onclick = () => { next(); if (at === 4) confetti(); });
+$$(".candle").forEach(c => c.onclick = () => {
+  c.classList.add("out");
+  if (!$(".candle:not(.out)")) {
+    $("#wish").textContent = "🎉 Your wish is on its way!";
+    scenes[1].querySelector(".next").hidden = false; confetti();
+  }
+});
+timeline.forEach(([title, text]) => {
+  const card = el("button", title, "card");
+  card.onclick = () => {
+    card.textContent = text; card.classList.add("flip");
+    if ($$("#timeline .flip").length === timeline.length) scenes[2].querySelector(".next").hidden = false;
+  };
+  $("#timeline").append(card);
+});
+const opened = new Set();
+letters.forEach(([when, text], i) => {
+  const d = el("details", "");
+  d.append(el("summary", "💌 Open when " + when), el("p", text));
+  d.ontoggle = () => {
+    if (d.open) opened.add(i);
+    if (opened.size === letters.length) scenes[3].querySelector(".next").hidden = false;
+  };
+  $("#letters").append(d);
+});
+$("#again").onclick = confetti;
+</script>
+</body>
+</html>
