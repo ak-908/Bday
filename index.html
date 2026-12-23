@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Birthday — Editorial Edition</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Happy Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0b0d12;
-  --surface: rgba(20, 24, 34, 0.72);
-  --surface-hover: rgba(28, 34, 48, 0.88);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-accent: rgba(226, 198, 147, 0.42);
-  --text: #eceae4;
-  --muted: #989da8;
-  --accent: #e2c693;
-  --accent-dim: rgba(226, 198, 147, 0.14);
+  --bg-a: #090c1c;
+  --bg-b: #161b3d;
+  --bg-c: #2b1d4a;
+  --ink: #f6f7ff;
+  --sub: #b3b9de;
+  --card: rgba(18, 23, 52, 0.68);
+  --line: rgba(255, 255, 255, 0.14);
+  --p1: #7cf4ff;
+  --p2: #ff8ad8;
+  --p3: #ffd166;
 }
 
 * { box-sizing: border-box; }
@@ -24,26 +25,17 @@
 html, body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  line-height: 1.65;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(900px circle at 15% 10%, rgba(124, 244, 255, 0.14), transparent 50%),
+    radial-gradient(850px circle at 85% 18%, rgba(255, 138, 216, 0.14), transparent 52%),
+    linear-gradient(165deg, var(--bg-a), var(--bg-b) 52%, var(--bg-c) 100%) fixed;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Subtle ambient spotlight that follows pointer */
-.spotlight {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(650px circle at var(--mx, 50%) var(--my, 25%), rgba(226, 198, 147, 0.08), transparent 60%),
-    radial-gradient(900px circle at 80% 90%, rgba(110, 130, 180, 0.06), transparent 65%);
-}
-
-#particles {
+#sky {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -52,7 +44,7 @@ html, body {
   z-index: 1;
 }
 
-header {
+.hud {
   position: fixed;
   top: 0;
   left: 0;
@@ -61,445 +53,408 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: calc(0.9rem + env(safe-area-inset-top)) 1.5rem 0.9rem;
-  background: linear-gradient(to bottom, rgba(11, 13, 18, 0.85), rgba(11, 13, 18, 0));
-  pointer-events: none;
+  gap: 0.5rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 1.1rem 0.75rem;
+  background: rgba(9, 12, 28, 0.55);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
-header > * { pointer-events: auto; }
 
-.nav-pills {
+.dots {
   display: flex;
   gap: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  padding: 5px 8px;
-  border-radius: 999px;
+  align-items: center;
 }
-.pill {
-  width: 18px;
-  height: 4px;
+.dot-btn {
+  width: 22px;
+  height: 6px;
   border: 0;
   border-radius: 999px;
   padding: 0;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.2);
   cursor: pointer;
   transition: width 0.25s ease, background 0.25s ease;
 }
-.pill.active {
-  width: 30px;
-  background: var(--accent);
+.dot-btn.on {
+  width: 36px;
+  background: linear-gradient(90deg, var(--p1), var(--p2), var(--p3));
 }
 
-.icon-btn {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  color: var(--muted);
+.pill-btn {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
 }
-.icon-btn:hover { color: var(--text); border-color: var(--border-accent); }
+.pill-btn:hover { border-color: var(--p1); }
 
 main {
   position: relative;
   z-index: 5;
-  max-width: 40rem;
+  max-width: 42rem;
   margin: 0 auto;
-  padding: calc(6rem + env(safe-area-inset-top)) 1.5rem calc(4.5rem + env(safe-area-inset-bottom));
+  padding: calc(5.5rem + env(safe-area-inset-top)) 1.15rem calc(4rem + env(safe-area-inset-bottom));
 }
 
-.view { display: none; }
-.view.active {
+.scene { display: none; }
+.scene.on {
   display: block;
-  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: popIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.eyebrow {
+.tag {
+  display: inline-block;
   font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.6rem;
-  font-weight: 600;
+  color: var(--p1);
+  margin-bottom: 0.45rem;
 }
 
 h1, h2 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  margin: 0 0 0.75rem;
-  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.025em;
 }
-h1 { font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1.05; }
-h2 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.12; }
-h1 em, h2 em { font-style: italic; color: var(--accent); }
+h1 { font-size: clamp(2.2rem, 6.5vw, 3.5rem); line-height: 1.05; }
+h2 { font-size: clamp(1.65rem, 4.8vw, 2.35rem); line-height: 1.12; }
 
-p.lead {
-  color: var(--muted);
-  font-size: 1.02rem;
-  margin: 0 0 1.8rem;
-  max-width: 34rem;
+.grad-text {
+  background: linear-gradient(90deg, var(--p1), var(--p2), var(--p3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.5rem;
-  backdrop-filter: blur(14px);
+p.desc {
+  color: var(--sub);
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1.3rem;
+  backdrop-filter: blur(16px);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--border-accent);
-  background: var(--accent-dim);
-  color: var(--accent);
-  border-radius: 999px;
-  padding: 0.7rem 1.5rem;
-  font-size: 0.9rem;
-  font-weight: 500;
+  border: 0;
+  border-radius: 14px;
+  padding: 0.78rem 1.4rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.18s ease, color 0.2s ease;
+  background: linear-gradient(135deg, var(--p1), var(--p2));
+  color: #090c1c;
+  box-shadow: 0 10px 26px rgba(124, 244, 255, 0.22);
+  transition: transform 0.16s ease, filter 0.2s ease;
 }
-.btn:hover:not(:disabled) {
-  background: var(--accent);
-  color: #0b0d12;
-  transform: translateY(-1px);
-}
-.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: default; }
 
-.btn-solid {
-  background: var(--accent);
-  color: #0b0d12;
-  font-weight: 600;
-}
-.btn-solid:hover:not(:disabled) {
-  background: #edd4a6;
+.btn-alt {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
 }
 
-.btn-ghost {
-  background: transparent;
-  border-color: var(--border);
-  color: var(--muted);
-}
-.btn-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.footer-nav {
+.nav-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 1.5rem;
-  gap: 1rem;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
-/* Minimalist candle rail */
-.candle-rail {
-  display: flex;
-  justify-content: center;
-  gap: 3rem;
-  padding: 3.5rem 1rem 1.2rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 1.25rem;
+/* 3D Tilt Hero Card */
+.tilt-wrap {
+  perspective: 900px;
 }
-.stick {
-  width: 6px;
-  height: 68px;
-  background: linear-gradient(to bottom, #f5efe6, #8f887d);
-  border-radius: 3px;
-  border: 0;
+.tilt-card {
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(135deg, rgba(124, 244, 255, 0.14), rgba(255, 138, 216, 0.12), rgba(255, 209, 102, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-align: center;
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease-out;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Cake & Flames */
+.cake-arena {
   position: relative;
-  cursor: pointer;
-  padding: 0;
-  transition: opacity 0.35s ease;
-}
-.stick::before {
-  content: "";
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  width: 10px;
-  height: 16px;
-  transform: translateX(-50%);
-  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
-  background: radial-gradient(circle at 50% 70%, #fff 15%, var(--accent) 60%, rgba(226, 198, 147, 0));
-  box-shadow: 0 0 18px rgba(226, 198, 147, 0.65);
-  animation: pulseFlame 1.4s ease-in-out infinite alternate;
-}
-.stick.extinguished::before { display: none; }
-.stick.extinguished { opacity: 0.45; }
-@keyframes pulseFlame {
-  from { transform: translateX(-50%) scale(0.94); }
-  to { transform: translateX(-50%) scale(1.06); }
-}
-
-/* Interactive Index / Memories */
-.index-list {
+  height: 215px;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border);
-}
-.index-item {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 1rem 0.25rem;
-  border-bottom: 1px solid var(--border);
-  background: none;
-  border-left: 0;
-  border-right: 0;
-  border-top: 0;
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  font-size: 0.98rem;
-  transition: color 0.2s ease, padding-left 0.2s ease;
+  justify-content: flex-end;
+  padding-bottom: 1.4rem;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 209, 102, 0.12), rgba(0, 0, 0, 0.3) 75%);
+  overflow: hidden;
 }
-.index-item:hover {
-  color: var(--accent);
-  padding-left: 0.6rem;
-}
-.index-meta {
-  font-size: 0.78rem;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.detail-box {
-  margin-top: 1.25rem;
-  padding: 1.15rem 1.25rem;
-  border-left: 2px solid var(--accent);
-  background: rgba(255, 255, 255, 0.025);
-  border-radius: 0 10px 10px 0;
-  min-height: 4.5rem;
-}
-.detail-box img {
-  max-width: 100%;
-  max-height: 200px;
-  border-radius: 8px;
-  display: block;
-  margin-bottom: 0.75rem;
-}
-
-/* Accordion letters */
-.letter-item {
-  border-bottom: 1px solid var(--border);
-}
-.letter-item:last-child { border-bottom: 0; }
-.letter-trigger {
-  width: 100%;
+.flame-row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.05rem 0;
-  background: none;
+  gap: 2.3rem;
+  margin-bottom: -3px;
+  z-index: 2;
+}
+.c-stick {
+  width: 12px;
+  height: 48px;
   border: 0;
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 500;
-  text-align: left;
+  border-radius: 5px 5px 2px 2px;
+  background: repeating-linear-gradient(45deg, #fff, #fff 5px, var(--p2) 5px, var(--p2) 10px);
+  position: relative;
   cursor: pointer;
 }
-.letter-trigger:hover { color: var(--accent); }
-.letter-body {
-  display: none;
-  padding: 0 0 1.1rem;
-  color: var(--muted);
-  font-size: 0.96rem;
+.c-stick .fire {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  width: 15px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  background: radial-gradient(circle at 50% 75%, #fff 15%, var(--p3) 55%, #ff5c77 92%);
+  box-shadow: 0 0 18px var(--p3);
+  animation: flicker 0.35s infinite alternate;
 }
-.letter-item.open .letter-body { display: block; }
-.letter-item.open .plus { transform: rotate(45deg); color: var(--accent); }
-.plus { transition: transform 0.2s ease; font-size: 1.2rem; line-height: 1; }
+.c-stick.out .fire { display: none; }
+@keyframes flicker {
+  from { transform: translateX(-50%) rotate(-4deg) scaleY(0.95); }
+  to { transform: translateX(-50%) rotate(4deg) scaleY(1.08); }
+}
+.cake-tier {
+  width: 210px;
+  height: 78px;
+  border-radius: 14px 14px 20px 20px;
+  background:
+    radial-gradient(circle at 14px 0, #fff8ee 13px, transparent 14px) 0 0 / 28px 32px repeat-x,
+    linear-gradient(180deg, #8b4c3a 0 55%, #f6e2c4 55% 65%, #5c2e22 65% 100%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
 
-/* Frame gallery */
-.frame-stage {
+/* Interactive Grid Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.85rem;
+}
+.m-card {
+  border-radius: 16px;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.m-card:hover { transform: translateY(-3px); border-color: var(--p1); }
+.m-card.lit {
+  background: rgba(124, 244, 255, 0.1);
+  border-color: var(--p3);
+}
+.m-top { font-size: 1.4rem; margin-bottom: 0.35rem; }
+.m-card img { width: 100%; height: 110px; object-fit: cover; border-radius: 10px; margin-bottom: 0.4rem; }
+
+/* Flip / Reveal Cards */
+.f-card {
+  border-radius: 16px;
+  padding: 1rem;
+  min-height: 112px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+.f-card:hover { transform: translateY(-2px); border-color: var(--p2); }
+.f-label { font-weight: 700; color: var(--p1); font-size: 0.9rem; }
+.f-body { display: none; margin-top: 0.45rem; color: var(--ink); font-size: 0.96rem; }
+.f-card.open { border-color: var(--p3); background: rgba(255, 255, 255, 0.08); }
+.f-card.open .f-body { display: block; }
+
+/* Interactive Deck */
+.deck-box {
   position: relative;
-  min-height: 230px;
+  height: 235px;
   display: grid;
   place-items: center;
-  padding: 1rem 0;
 }
-.frame-card {
-  width: min(300px, 82vw);
-  min-height: 190px;
-  border-radius: 14px;
-  border: 1px solid var(--border-accent);
-  background: linear-gradient(160deg, rgba(28, 33, 46, 0.92), rgba(14, 17, 25, 0.95));
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+.d-card {
+  position: absolute;
+  width: min(260px, 80vw);
+  height: 180px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(145deg, rgba(30, 38, 82, 0.92), rgba(14, 18, 42, 0.95));
+  display: grid;
+  place-items: center;
+  padding: 1.1rem;
   text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  font-size: 1.35rem;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  cursor: grab;
   user-select: none;
-  touch-action: pan-y;
 }
-.frame-card img {
-  width: 100%;
-  max-height: 170px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-.frame-glyph {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.6rem;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
-}
+.d-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
 </style>
 </head>
 <body>
-<div class="spotlight" id="spot"></div>
-<canvas id="particles"></canvas>
+<canvas id="sky"></canvas>
 
-<header>
-  <div class="nav-pills" id="pills" aria-label="Section progress"></div>
-  <button class="icon-btn" id="audioBtn">Sound: On</button>
+<header class="hud">
+  <div class="dots" id="dots" aria-label="Progress"></div>
+  <button class="pill-btn" id="muteBtn">Sound: On</button>
 </header>
 
 <main>
-  <!-- 01. Opening -->
-  <section class="view active" data-v="0">
-    <div class="eyebrow">Edition 01 · Opening</div>
-    <h1 id="titleEl"></h1>
-    <p class="lead">A quiet space built around a few notes, moments, and thoughts for today.</p>
-    <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-      <div>
-        <div style="font-weight:500;">Begin the sequence</div>
-        <div style="font-size:0.88rem;color:var(--muted);">Click anywhere to send a subtle light trail.</div>
-      </div>
-      <button class="btn btn-solid next-v">Enter →</button>
-    </div>
-  </section>
-
-  <!-- 02. Wish -->
-  <section class="view" data-v="1">
-    <div class="eyebrow">Edition 02 · The Wish</div>
-    <h2>Make a <em>wish</em></h2>
-    <p class="lead">Select each flame to put it out, or trigger a breeze across all three.</p>
-    <div class="card">
-      <div class="candle-rail" id="candleRail"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
-        <span id="wishCaption" style="font-size:0.9rem;color:var(--muted);">3 flames remaining</span>
-        <div style="display:flex;gap:0.5rem;">
-          <button class="btn" id="breezeBtn">Breeze</button>
-          <button class="btn btn-ghost" id="resetCandlesBtn">Reset</button>
+  <!-- 1. Hero -->
+  <section class="scene on" data-s="0">
+    <div class="tag">Special Day</div>
+    <h1><span class="grad-text" id="heroName"></span></h1>
+    <p class="desc">Move across the card, tap anywhere to set off light bursts, or jump straight in.</p>
+    <div class="box tilt-wrap">
+      <div class="tilt-card" id="tiltCard">
+        <div style="font-size:2rem;margin-bottom:0.4rem;">✦ ✦ ✦</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;margin-bottom:0.4rem;">
+          Ready to kick things off?
         </div>
+        <div style="color:var(--sub);font-size:0.95rem;margin-bottom:1.1rem;">
+          A few interactive moments built just for today.
+        </div>
+        <button class="btn" id="startBtn">Start Experience →</button>
       </div>
     </div>
-    <div class="footer-nav">
-      <button class="btn btn-ghost prev-v">← Previous</button>
-      <button class="btn next-v">Next →</button>
-    </div>
   </section>
 
-  <!-- 03. Memories Index -->
-  <section class="view" data-v="2">
-    <div class="eyebrow">Edition 03 · Moments</div>
-    <h2>Selected <em>notes</em></h2>
-    <p class="lead">Select an entry below to read what is attached to it.</p>
-    <div class="card">
-      <div class="index-list" id="memoryIndex"></div>
-      <div class="detail-box" id="memoryDetail">
-        <span style="color:var(--muted);font-size:0.92rem;">Choose an item above to inspect.</span>
+  <!-- 2. Candles -->
+  <section class="scene" data-s="1">
+    <div class="tag">Step 02</div>
+    <h2>Make a <span class="grad-text">Wish</span></h2>
+    <p class="desc">Tap each flame or hit Wind Gust to blow them out at once.</p>
+    <div class="box">
+      <div class="cake-arena" id="cakeArena">
+        <div class="flame-row" id="flameRow"></div>
+        <div class="cake-tier"></div>
+      </div>
+      <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+        <button class="btn" id="gustBtn">Wind Gust</button>
+        <button class="btn btn-alt" id="relightBtn">Relight</button>
+        <span id="wishMsg" style="color:var(--p3);font-weight:700;font-size:0.9rem;"></span>
       </div>
     </div>
-    <div class="footer-nav">
-      <button class="btn btn-ghost prev-v">← Previous</button>
-      <button class="btn next-v">Next →</button>
+    <div class="nav-bar">
+      <button class="btn btn-alt prev-s">← Back</button>
+      <button class="btn next-s">Next →</button>
     </div>
   </section>
 
-  <!-- 04. Reasons -->
-  <section class="view" data-v="3">
-    <div class="eyebrow">Edition 04 · Perspective</div>
-    <h2>A few <em>reasons</em></h2>
-    <p class="lead">Step through each line or click a card to cycle to the next.</p>
-    <div class="card" style="text-align:center;">
-      <div id="reasonText" style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;min-height:4.2rem;display:grid;place-items:center;"></div>
-      <div style="margin-top:1.1rem;display:flex;justify-content:center;gap:0.6rem;">
-        <button class="btn" id="cycleReasonBtn">Next Reason</button>
+  <!-- 3. Memories -->
+  <section class="scene" data-s="2">
+    <div class="tag">Step 03</div>
+    <h2>Highlights & <span class="grad-text">Moments</span></h2>
+    <p class="desc">Tap each card to light it up and launch a spark burst.</p>
+    <div class="box">
+      <div class="grid-2" id="memGrid"></div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-alt prev-s">← Back</button>
+      <button class="btn next-s">Next →</button>
+    </div>
+  </section>
+
+  <!-- 4. Reasons -->
+  <section class="scene" data-s="3">
+    <div class="tag">Step 04</div>
+    <h2>Tap to <span class="grad-text">Unveil</span></h2>
+    <p class="desc">Click any note card to open what is inside.</p>
+    <div class="box">
+      <div class="grid-2" id="reasonGrid"></div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-alt prev-s">← Back</button>
+      <button class="btn next-s">Next →</button>
+    </div>
+  </section>
+
+  <!-- 5. Open When -->
+  <section class="scene" data-s="4">
+    <div class="tag">Step 05</div>
+    <h2>Open <span class="grad-text">When…</span></h2>
+    <p class="desc">Tap a card whenever you want to read the message.</p>
+    <div class="box">
+      <div class="grid-2" id="letterGrid"></div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-alt prev-s">← Back</button>
+      <button class="btn next-s">Next →</button>
+    </div>
+  </section>
+
+  <!-- 6. Card Stack -->
+  <section class="scene" data-s="5">
+    <div class="tag">Step 06</div>
+    <h2>Swipe or <span class="grad-text">Cycle</span></h2>
+    <p class="desc">Drag the front card sideways or tap Next Card to rotate the stack.</p>
+    <div class="box">
+      <div class="deck-box" id="deckBox"></div>
+      <div style="text-align:center;margin-top:0.5rem;">
+        <button class="btn" id="nextCardBtn">Next Card</button>
       </div>
     </div>
-    <div class="footer-nav">
-      <button class="btn btn-ghost prev-v">← Previous</button>
-      <button class="btn next-v">Next →</button>
+    <div class="nav-bar">
+      <button class="btn btn-alt prev-s">← Back</button>
+      <button class="btn next-s">Next →</button>
     </div>
   </section>
 
-  <!-- 05. Open When -->
-  <section class="view" data-v="4">
-    <div class="eyebrow">Edition 05 · Letters</div>
-    <h2>Open <em>when</em></h2>
-    <p class="lead">Expand a prompt whenever you want to read the note inside.</p>
-    <div class="card" id="lettersList" style="padding-top:0.4rem;padding-bottom:0.4rem;"></div>
-    <div class="footer-nav">
-      <button class="btn btn-ghost prev-v">← Previous</button>
-      <button class="btn next-v">Next →</button>
+  <!-- 7. Finale -->
+  <section class="scene" data-s="6">
+    <div class="tag">Finale</div>
+    <h2>Happy Birthday, <span class="grad-text" id="endName"></span></h2>
+    <p class="desc" id="finalText"></p>
+    <div class="box" style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;">
+      <button class="btn" id="voiceBtn">▶ Voice Note</button>
+      <button class="btn" id="finaleBtn">Fireworks Show</button>
+      <button class="btn btn-alt" id="burstBtn">Mega Burst</button>
     </div>
-  </section>
-
-  <!-- 06. Card Deck -->
-  <section class="view" data-v="5">
-    <div class="eyebrow">Edition 06 · Gallery</div>
-    <h2>Swipe or <em>step</em> through</h2>
-    <p class="lead">Drag horizontally on the card or use the control below to advance.</p>
-    <div class="card">
-      <div class="frame-stage" id="frameStage"></div>
-      <div style="display:flex;justify-content:center;margin-top:0.5rem;">
-        <button class="btn" id="stepFrameBtn">Advance Frame →</button>
-      </div>
-    </div>
-    <div class="footer-nav">
-      <button class="btn btn-ghost prev-v">← Previous</button>
-      <button class="btn next-v">Next →</button>
-    </div>
-  </section>
-
-  <!-- 07. Closing -->
-  <section class="view" data-v="6">
-    <div class="eyebrow">Edition 07 · Closing</div>
-    <h2>Happy <em>birthday</em></h2>
-    <p class="lead" id="closingNote"></p>
-    <div class="card" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
-      <button class="btn btn-solid" id="voicePlayBtn">▶ Voice Note</button>
-      <button class="btn" id="sparkPulseBtn">Light Ambient Sparks</button>
-    </div>
-    <div class="footer-nav">
-      <button class="btn btn-ghost prev-v">← Previous</button>
+    <div class="nav-bar">
+      <button class="btn btn-alt prev-s">← Back</button>
       <span></span>
     </div>
   </section>
 </main>
 
 <script>
-// ===== CUSTOMIZE HERE =====
+// ===== CHANGE ONLY THIS PART =====
 const name = "Friend";
 const memories = [
-  ["01", "The first day we talked."],
-  ["02", "Our late night chats."],
-  ["03", "That joke only we get."],
-  ["04", "The song you told me about."],
-  ["05", "All the easy moments in between."]
+  ["🌅", "The first day we talked."],
+  ["🌙", "Our late night chats."],
+  ["😂", "That joke only we get."],
+  ["🎧", "The song you told me about."],
+  ["✨", "All the easy moments in between."]
 ];
 const reasons = [
   "You always listen.",
@@ -516,311 +471,302 @@ const letters = [
   ["When you miss our chats", "I'm only one message away."]
 ];
 const finalNote = "We may not have met in person yet, but you're a big part of my days.";
-// ==========================
+// =================================
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-$("#titleEl").innerHTML = `For <em>${name}</em>, today.`;
-$("#closingNote").textContent = finalNote;
+$("#heroName").textContent = `Happy Birthday, ${name}`;
+$("#endName").textContent = name;
+$("#finalText").textContent = finalNote;
 
-// Ambient spotlight
-addEventListener("pointermove", e => {
-  const spot = $("#spot");
-  spot.style.setProperty("--mx", e.clientX + "px");
-  spot.style.setProperty("--my", e.clientY + "px");
-});
-
-// Subtle Web Audio chime
-let actx = null, soundEnabled = true;
-function audio() {
-  if (!soundEnabled) return null;
+// Sound
+let actx = null, muted = false;
+function getCtx() {
+  if (muted) return null;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
   if (!actx) actx = new AC();
   if (actx.state === "suspended") actx.resume();
   return actx;
 }
-function chime(freq = 660, dur = 0.25, vol = 0.045) {
-  const c = audio(); if (!c) return;
-  const o = c.createOscillator();
-  const g = c.createGain();
-  const t = c.currentTime;
-  o.type = "sine";
-  o.frequency.setValueAtTime(freq, t);
-  o.frequency.exponentialRampToValueAtTime(freq * 1.18, t + dur);
-  g.gain.setValueAtTime(0.0008, t);
-  g.gain.linearRampToValueAtTime(vol, t + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+function beep(f1, f2, d = 0.18, vol = 0.07, delay = 0) {
+  const c = getCtx(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + delay;
+  o.frequency.setValueAtTime(f1, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(f2, 30), t + d);
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0008, t + d);
   o.connect(g).connect(c.destination);
   o.start(t);
-  o.stop(t + dur + 0.02);
+  o.stop(t + d + 0.02);
 }
+const pop = () => { beep(560, 1080, 0.14, 0.07); beep(840, 1320, 0.16, 0.05, 0.05); };
+const boom = () => beep(140, 38, 0.36, 0.13);
 
-$("#audioBtn").onclick = () => {
-  soundEnabled = !soundEnabled;
-  $("#audioBtn").textContent = soundEnabled ? "Sound: On" : "Sound: Off";
+$("#muteBtn").onclick = () => {
+  muted = !muted;
+  $("#muteBtn").textContent = muted ? "Sound: Off" : "Sound: On";
 };
 
 // Navigation
-const views = $$(".view");
-const pills = $("#pills");
-let currentView = 0;
+const scenes = $$(".scene");
+const dots = $("#dots");
+let cur = 0;
 
-views.forEach((_, i) => {
-  const p = document.createElement("button");
-  p.className = "pill" + (i === 0 ? " active" : "");
-  p.ariaLabel = `Section ${i + 1}`;
-  p.onclick = () => showView(i);
-  pills.append(p);
+scenes.forEach((_, i) => {
+  const b = document.createElement("button");
+  b.className = "dot-btn" + (i === 0 ? " on" : "");
+  b.ariaLabel = `Step ${i + 1}`;
+  b.onclick = () => go(i);
+  dots.append(b);
 });
 
-function showView(i) {
-  if (i < 0 || i >= views.length) return;
-  views[currentView].classList.remove("active");
-  pills.children[currentView].classList.remove("active");
-  currentView = i;
-  views[currentView].classList.add("active");
-  pills.children[currentView].classList.add("active");
-  chime(580 + i * 45, 0.22, 0.035);
+function go(i) {
+  if (i < 0 || i >= scenes.length) return;
+  scenes[cur].classList.remove("on");
+  dots.children[cur].classList.remove("on");
+  cur = i;
+  scenes[cur].classList.add("on");
+  dots.children[cur].classList.add("on");
+  pop();
 }
 
-$$(".next-v").forEach(b => b.onclick = () => showView(currentView + 1));
-$$(".prev-v").forEach(b => b.onclick = () => showView(currentView - 1));
+$("#startBtn").onclick = () => {
+  burst(innerWidth / 2, innerHeight / 2, 65, 7);
+  setTimeout(() => go(1), 240);
+};
+$$(".next-s").forEach(b => b.onclick = () => go(cur + 1));
+$$(".prev-s").forEach(b => b.onclick = () => go(cur - 1));
 
-// Subtle golden dust particles
-const pCanvas = $("#particles");
-const pCtx = pCanvas.getContext("2d");
-let dots = [];
+// 3D Tilt card
+const tiltCard = $("#tiltCard");
+tiltCard.addEventListener("pointermove", e => {
+  const r = tiltCard.getBoundingClientRect();
+  const rx = ((e.clientY - r.top) / r.height - 0.5) * -14;
+  const ry = ((e.clientX - r.left) / r.width - 0.5) * 14;
+  tiltCard.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+});
+tiltCard.addEventListener("pointerleave", () => {
+  tiltCard.style.transform = "";
+});
 
-function resizeP() {
+// Canvas particles & fireworks
+const cv = $("#sky"), cx = cv.getContext("2d");
+let parts = [];
+
+function resizeCv() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  pCanvas.width = innerWidth * dpr;
-  pCanvas.height = innerHeight * dpr;
-  pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cv.width = innerWidth * dpr;
+  cv.height = innerHeight * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-addEventListener("resize", resizeP);
-resizeP();
+addEventListener("resize", resizeCv);
+resizeCv();
 
-function emitSparks(x, y, n = 16) {
+function burst(x, y, n = 40, sp = 5.5) {
+  boom();
+  const pal = ["#7cf4ff", "#ff8ad8", "#ffd166", "#a78bfa", "#ffffff"];
   for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const sp = 0.5 + Math.random() * 2.4;
-    dots.push({
+    const a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.25;
+    const v = 1 + Math.random() * sp;
+    parts.push({
       x, y,
-      vx: Math.cos(a) * sp,
-      vy: Math.sin(a) * sp - 0.5,
-      r: 1.2 + Math.random() * 1.8,
-      a: 0.85,
-      fade: 0.015 + Math.random() * 0.012
+      vx: Math.cos(a) * v,
+      vy: Math.sin(a) * v - 1.2,
+      life: 1,
+      dec: 0.014 + Math.random() * 0.012,
+      r: 2 + Math.random() * 2.5,
+      col: pal[Math.floor(Math.random() * pal.length)]
     });
   }
 }
 
 addEventListener("click", e => {
   if (e.target.closest("button")) return;
-  emitSparks(e.clientX, e.clientY, 10);
+  burst(e.clientX, e.clientY, 22, 3.8);
 });
 
-(function tick() {
-  pCtx.clearRect(0, 0, innerWidth, innerHeight);
-  dots = dots.filter(d => d.a > 0);
-  for (const d of dots) {
-    d.x += d.vx;
-    d.y += d.vy;
-    d.vy += 0.025;
-    d.a -= d.fade;
-    pCtx.fillStyle = `rgba(226, 198, 147, ${Math.max(d.a, 0)})`;
-    pCtx.beginPath();
-    pCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-    pCtx.fill();
+(function frame() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.08;
+    p.vx *= 0.985;
+    p.life -= p.dec;
+    cx.globalAlpha = Math.max(p.life, 0);
+    cx.fillStyle = p.col;
+    cx.beginPath();
+    cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    cx.fill();
   }
-  requestAnimationFrame(tick);
+  cx.globalAlpha = 1;
+  requestAnimationFrame(frame);
 })();
 
 // Candles
-const rail = $("#candleRail");
-const wishCaption = $("#wishCaption");
+const flameRow = $("#flameRow");
+const wishMsg = $("#wishMsg");
+let outCount = 0;
 
-function setupCandles() {
-  rail.innerHTML = "";
+function makeCandles() {
+  flameRow.innerHTML = "";
+  outCount = 0;
+  wishMsg.textContent = "";
   for (let i = 0; i < 3; i++) {
     const s = document.createElement("button");
-    s.className = "stick";
-    s.ariaLabel = `Flame ${i + 1}`;
-    s.onclick = () => {
-      if (s.classList.contains("extinguished")) return;
-      s.classList.add("extinguished");
-      chime(740 + i * 80, 0.25, 0.04);
-      updateWishCount();
-    };
-    rail.append(s);
+    s.className = "c-stick";
+    s.ariaLabel = `Candle ${i + 1}`;
+    const f = document.createElement("span");
+    f.className = "fire";
+    s.append(f);
+    s.onclick = () => extinguish(s);
+    flameRow.append(s);
   }
-  updateWishCount();
 }
 
-function updateWishCount() {
-  const left = $$(".stick:not(.extinguished)").length;
-  wishCaption.textContent = left === 0
-    ? "Wish made."
-    : `${left} ${left === 1 ? "flame" : "flames"} remaining`;
-  if (left === 0) emitSparks(innerWidth / 2, innerHeight * 0.35, 36);
+function extinguish(s) {
+  if (s.classList.contains("out")) return;
+  s.classList.add("out");
+  outCount++;
+  pop();
+  if (outCount === 3) {
+    wishMsg.textContent = "Wish made!";
+    const r = $("#cakeArena").getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + 55, 70, 7);
+  }
 }
 
-$("#breezeBtn").onclick = () => {
-  $$(".stick").forEach((s, idx) => {
-    setTimeout(() => {
-      if (!s.classList.contains("extinguished")) {
-        s.classList.add("extinguished");
-        updateWishCount();
-      }
-    }, idx * 140);
-  });
+$("#gustBtn").onclick = () => {
+  $$(".c-stick").forEach((s, i) => setTimeout(() => extinguish(s), i * 150));
 };
-$("#resetCandlesBtn").onclick = setupCandles;
-setupCandles();
+$("#relightBtn").onclick = () => { makeCandles(); pop(); };
+makeCandles();
 
-// Memory index
-const memIndex = $("#memoryIndex");
-const memDetail = $("#memoryDetail");
-
-memories.forEach(([tag, line], idx) => {
-  const btn = document.createElement("button");
-  btn.className = "index-item";
-  const isImg = /\.(jpe?g|png|webp|gif)$|^data:/i.test(tag);
-  btn.innerHTML = `<span>${line}</span><span class="index-meta">${isImg ? "Photo" : "No. " + tag}</span>`;
-  btn.onclick = () => {
-    chime(620, 0.2, 0.035);
-    memDetail.innerHTML = "";
-    if (isImg) {
-      const im = document.createElement("img");
-      im.src = tag;
-      im.alt = line;
-      memDetail.append(im);
-    }
-    const p = document.createElement("div");
-    p.textContent = line;
-    memDetail.append(p);
-  };
-  memIndex.append(btn);
-});
-
-// Reasons cycler
-let rIdx = 0;
-function renderReason() {
-  $("#reasonText").textContent = reasons[rIdx % reasons.length];
-}
-$("#cycleReasonBtn").onclick = () => {
-  rIdx = (rIdx + 1) % reasons.length;
-  renderReason();
-  chime(540 + (rIdx % 5) * 50, 0.2, 0.035);
-};
-renderReason();
-
-// Letters accordion
-const lettersList = $("#lettersList");
-letters.forEach(([heading, body]) => {
-  const item = document.createElement("div");
-  item.className = "letter-item";
-  const trig = document.createElement("button");
-  trig.className = "letter-trigger";
-  trig.innerHTML = `<span>${heading}</span><span class="plus">+</span>`;
-  const panel = document.createElement("div");
-  panel.className = "letter-body";
-  panel.textContent = body;
-  trig.onclick = () => {
-    item.classList.toggle("open");
-    chime(680, 0.18, 0.03);
-  };
-  item.append(trig, panel);
-  lettersList.append(item);
-});
-
-// Frame gallery
-const stage = $("#frameStage");
-const frames = heartPhotos.length
-  ? heartPhotos.map((src, i) => ({ type: "img", src, label: `Frame ${i + 1}` }))
-  : [
-      { type: "note", glyph: "I", label: "Quiet conversations" },
-      { type: "note", glyph: "II", label: "Shared playlists" },
-      { type: "note", glyph: "III", label: "Good timing" },
-      { type: "note", glyph: "IV", label: "Here's to the next year" }
-    ];
-let fIdx = 0;
-
-function renderFrame() {
-  stage.innerHTML = "";
-  const item = frames[fIdx % frames.length];
-  const card = document.createElement("div");
-  card.className = "frame-card";
-
-  if (item.type === "img") {
+// Memories grid
+const memGrid = $("#memGrid");
+memories.forEach(([pic, line]) => {
+  const c = document.createElement("div");
+  c.className = "m-card";
+  const isImg = /\.(jpe?g|png|webp|gif)$|^data:/i.test(pic);
+  if (isImg) {
     const img = document.createElement("img");
-    img.src = item.src;
-    img.alt = item.label;
-    card.append(img);
+    img.src = pic;
+    img.alt = line;
+    c.append(img);
   } else {
-    const g = document.createElement("div");
-    g.className = "frame-glyph";
-    g.textContent = item.glyph;
-    const cap = document.createElement("div");
-    cap.style.color = "var(--text)";
-    cap.textContent = item.label;
-    card.append(g, cap);
+    const top = document.createElement("div");
+    top.className = "m-top";
+    top.textContent = pic;
+    c.append(top);
   }
-
-  let sx = 0, down = false;
-  card.onpointerdown = e => { down = true; sx = e.clientX; card.setPointerCapture(e.pointerId); };
-  card.onpointermove = e => {
-    if (!down) return;
-    const dx = e.clientX - sx;
-    card.style.transform = `translateX(${dx}px) rotate(${dx * 0.03}deg)`;
+  const t = document.createElement("div");
+  t.textContent = line;
+  c.append(t);
+  c.onclick = e => {
+    c.classList.toggle("lit");
+    burst(e.clientX, e.clientY, 26, 4.2);
+    pop();
   };
-  card.onpointerup = e => {
-    if (!down) return;
-    down = false;
-    const dx = e.clientX - sx;
-    if (Math.abs(dx) > 65) {
-      fIdx = (fIdx + 1) % frames.length;
-      renderFrame();
-      chime(600, 0.2, 0.035);
+  memGrid.append(c);
+});
+
+// Flip cards helper
+function makeFlip(target, pairs) {
+  pairs.forEach(([head, body]) => {
+    const el = document.createElement("div");
+    el.className = "f-card";
+    el.innerHTML = `<div class="f-label">${head}</div><div class="f-body">${body}</div>`;
+    el.onclick = () => {
+      el.classList.toggle("open");
+      pop();
+    };
+    target.append(el);
+  });
+}
+makeFlip($("#reasonGrid"), reasons.map((r, i) => [`Note ${i + 1}`, r]));
+makeFlip($("#letterGrid"), letters);
+
+// Card deck
+const deckBox = $("#deckBox");
+const stack = heartPhotos.length
+  ? heartPhotos.map(src => ({ type: "img", val: src }))
+  : [
+      { type: "txt", val: "⚡ Good energy all year" },
+      { type: "txt", val: "🎧 New tracks to swap" },
+      { type: "txt", val: "✦ Big wins ahead" },
+      { type: "txt", val: "🎉 Make today count" }
+    ];
+
+function renderDeck() {
+  deckBox.innerHTML = "";
+  stack.forEach((item, idx) => {
+    const el = document.createElement("div");
+    el.className = "d-card";
+    const off = stack.length - 1 - idx;
+    el.style.zIndex = String(idx + 1);
+    el.style.transform = `translateY(${off * 6}px) scale(${1 - off * 0.04}) rotate(${(idx - 1.5) * 2.5}deg)`;
+    if (item.type === "img") {
+      const im = document.createElement("img");
+      im.src = item.val;
+      im.alt = "Card";
+      el.append(im);
     } else {
-      card.style.transform = "";
+      el.textContent = item.val;
     }
-  };
 
-  stage.append(card);
+    let sx = 0, drag = false;
+    el.onpointerdown = e => { drag = true; sx = e.clientX; el.setPointerCapture(e.pointerId); };
+    el.onpointermove = e => {
+      if (!drag) return;
+      const dx = e.clientX - sx;
+      el.style.transform = `translateX(${dx}px) rotate(${dx * 0.07}deg)`;
+    };
+    el.onpointerup = e => {
+      if (!drag) return;
+      drag = false;
+      if (Math.abs(e.clientX - sx) > 70) cycleDeck();
+      else el.style.transform = `translateY(${off * 6}px) scale(${1 - off * 0.04}) rotate(${(idx - 1.5) * 2.5}deg)`;
+    };
+    deckBox.append(el);
+  });
 }
 
-$("#stepFrameBtn").onclick = () => {
-  fIdx = (fIdx + 1) % frames.length;
-  renderFrame();
-  chime(600, 0.2, 0.035);
-};
-renderFrame();
+function cycleDeck() {
+  stack.unshift(stack.pop());
+  renderDeck();
+  pop();
+}
+$("#nextCardBtn").onclick = cycleDeck;
+renderDeck();
 
-// Closing actions
-$("#voicePlayBtn").onclick = () => {
-  if (voiceFile) {
-    new Audio(voiceFile).play();
-    return;
-  }
+// Finale
+$("#voiceBtn").onclick = () => {
+  if (voiceFile) return new Audio(voiceFile).play();
   if ("speechSynthesis" in window) {
     speechSynthesis.cancel();
-    speechSynthesis.speak(new SpeechSynthesisUtterance(`Happy birthday, ${name}.`));
+    speechSynthesis.speak(new SpeechSynthesisUtterance(`Happy birthday, ${name}!`));
   }
 };
-$("#sparkPulseBtn").onclick = () => {
-  for (let i = 0; i < 4; i++) {
+$("#finaleBtn").onclick = () => {
+  for (let i = 0; i < 8; i++) {
     setTimeout(() => {
-      emitSparks(
-        innerWidth * (0.2 + Math.random() * 0.6),
-        innerHeight * (0.2 + Math.random() * 0.45),
-        28
+      burst(
+        innerWidth * (0.15 + Math.random() * 0.7),
+        innerHeight * (0.18 + Math.random() * 0.35),
+        55,
+        6.5
       );
-      chime(520 + i * 90, 0.3, 0.04);
-    }, i * 260);
+    }, i * 320);
   }
+};
+$("#burstBtn").onclick = () => {
+  [0.25, 0.5, 0.75].forEach((p, i) => {
+    setTimeout(() => burst(innerWidth * p, innerHeight * 0.35, 50, 6), i * 160);
+  });
 };
 </script>
 </body>
